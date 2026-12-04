@@ -24,6 +24,11 @@ pub const T_SACK: u8 = 0x12;
 pub const T_SFIN: u8 = 0x13;
 pub const T_SRST: u8 = 0x14;
 
+pub const T_CSRC: u8 = 0x20;
+pub const T_CREP: u8 = 0x21;
+pub const CSRC_HDR: usize = 6;
+pub const CREP_HDR: usize = 12;
+
 pub const HS_MSG1: u8 = 1;
 pub const HS_MSG2: u8 = 2;
 

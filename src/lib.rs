@@ -1,5 +1,7 @@
 pub mod carrier;
+pub mod code;
 pub mod crypto;
+pub mod gf;
 pub mod handshake;
 pub mod session;
 pub mod stream;
