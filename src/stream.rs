@@ -193,7 +193,7 @@ impl Stream {
             .unwrap_or(0);
         let patience = self.srtt.unwrap_or(MIN_RTO) / 8;
         let mut resend = Vec::new();
-        for c in self.queue.iter_mut() {
+        for c in &mut self.queue {
             if c.end() <= highest_acked && now.saturating_duration_since(c.sent_at) >= patience {
                 c.sent_at = now;
                 c.retries += 1;
@@ -216,7 +216,7 @@ impl Stream {
         let rto = self.rto;
         let mut fired = false;
         let mut resend = Vec::new();
-        for c in self.queue.iter_mut() {
+        for c in &mut self.queue {
             if now.saturating_duration_since(c.sent_at) >= rto {
                 c.sent_at = now;
                 c.retries += 1;
@@ -300,7 +300,7 @@ impl Stream {
     pub fn ack_frame(&self) -> Vec<u8> {
         let mut ranges = [AckRange { start: 0, len: 0 }; SACK_RANGES];
         let mut n = 0;
-        for (&start, data) in self.holes.iter() {
+        for (&start, data) in &self.holes {
             if n == SACK_RANGES {
                 break;
             }

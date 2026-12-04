@@ -258,8 +258,7 @@ pub fn offload_available() -> bool {
     std::net::UdpSocket::bind("0.0.0.0:0")
         .ok()
         .and_then(|s| UdpSocketState::new(UdpSockRef::from(&s)).ok())
-        .map(|st| st.max_gso_segments() > 1)
-        .unwrap_or(false)
+        .is_some_and(|st| st.max_gso_segments() > 1)
 }
 
 pub fn wildcard_for(peer: SocketAddr) -> SocketAddr {

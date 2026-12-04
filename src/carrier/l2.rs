@@ -392,8 +392,7 @@ fn quiet<S: AsRef<std::ffi::OsStr>>(cmd: &str, args: &[S]) -> bool {
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
         .status()
-        .map(|s| s.success())
-        .unwrap_or(false)
+        .is_ok_and(|s| s.success())
 }
 
 fn nft_load(script: &str) -> bool {
@@ -411,9 +410,8 @@ fn nft_load(script: &str) -> bool {
     let wrote = child
         .stdin
         .take()
-        .map(|mut s| s.write_all(script.as_bytes()).is_ok())
-        .unwrap_or(false);
-    child.wait().map(|s| s.success()).unwrap_or(false) && wrote
+        .is_some_and(|mut s| s.write_all(script.as_bytes()).is_ok());
+    child.wait().is_ok_and(|s| s.success()) && wrote
 }
 
 fn iptables_rst(op: &str, sport: u16, tag: &str) -> Vec<String> {

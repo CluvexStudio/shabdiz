@@ -36,13 +36,15 @@ pub fn never_tolerate(_: &io::Error) -> bool {
 pub fn is_path_error(e: &io::Error) -> bool {
     matches!(
         e.raw_os_error(),
-        Some(libc::ENOPROTOOPT)
-            | Some(libc::EHOSTUNREACH)
-            | Some(libc::ENETUNREACH)
-            | Some(libc::ECONNREFUSED)
-            | Some(libc::ETIMEDOUT)
-            | Some(libc::ENETDOWN)
-            | Some(libc::EPROTO)
+        Some(
+            libc::ENOPROTOOPT
+                | libc::EHOSTUNREACH
+                | libc::ENETUNREACH
+                | libc::ECONNREFUSED
+                | libc::ETIMEDOUT
+                | libc::ENETDOWN
+                | libc::EPROTO
+        )
     )
 }
 
