@@ -4,6 +4,7 @@ use std::time::{Duration, Instant};
 
 use async_trait::async_trait;
 
+pub mod braid;
 #[cfg(target_os = "linux")]
 pub mod esp;
 #[cfg(target_os = "linux")]
@@ -13,9 +14,13 @@ pub mod l2;
 #[cfg(target_os = "linux")]
 pub mod l2frame;
 #[cfg(target_os = "linux")]
+pub mod l4;
+#[cfg(target_os = "linux")]
 pub(crate) mod rawfd;
 #[cfg(target_os = "linux")]
 pub mod rawip;
+#[cfg(target_os = "linux")]
+pub mod sctp;
 #[cfg(target_os = "linux")]
 pub mod tagged;
 pub mod tcp;
